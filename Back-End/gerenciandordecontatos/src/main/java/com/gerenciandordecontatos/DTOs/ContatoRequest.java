@@ -10,5 +10,5 @@ public record ContatoRequest(
     String endereco,
     String cargo,
     LocalDate aniversario,
-    Long grupoId // Precisamos do ID do grupo para vincular
+    Long grupoId 
 ) {}

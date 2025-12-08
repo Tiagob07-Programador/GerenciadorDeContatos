@@ -3,6 +3,7 @@ package com.gerenciandordecontatos.Controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -45,10 +46,7 @@ public class ContatoController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @PostMapping()
-    public Contato criarContato(@RequestBody Contato contato) {
-        return contatoRepository.save(contato);
-    }
+    
    @PutMapping("/{id}") 
     public ResponseEntity<Contato> atualizarContato(@PathVariable Long id, @RequestBody Contato contatoAtualizado) {
         if (!contatoRepository.existsById(id)) {
@@ -59,6 +57,20 @@ public class ContatoController {
         
         return ResponseEntity.ok(salvo);
     }
+
+    @PostMapping
+    public ResponseEntity<?> criarContato(@RequestBody Contato contato) {
+        
+        if (contatoRepository.existsByTelefone(contato.getTelefone())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body("Erro: Já existe um contato com este número de telefone!");
+        }
+
+        
+        Contato salvo = contatoRepository.save(contato);
+        return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
+    }
+
      @DeleteMapping("/{id}") 
     public ResponseEntity<Void> deletarContato(@PathVariable Long id) {
         if (!contatoRepository.existsById(id)) {

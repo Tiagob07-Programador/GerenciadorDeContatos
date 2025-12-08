@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
-import { Api } from '../../services/api'; // <--- Importando Api
+import { Api } from '../../services/api'; 
 import { Contato, Grupo } from '../../models/models';
 
 @Component({
@@ -14,13 +14,13 @@ import { Contato, Grupo } from '../../models/models';
 export class ContatoFormComponent implements OnInit {
   contato: Contato = {
     nome: '', email: '', telefone: '', endereco: '', cargo: '', 
-    aniversario: '', // <--- Usando aniversario
+    aniversario: '', 
     grupo: null as any
   };
   grupos: Grupo[] = [];
 
   constructor(
-    private service: Api, // <--- Usando Api
+    private service: Api, 
     private router: Router,
     private route: ActivatedRoute
   ) {}

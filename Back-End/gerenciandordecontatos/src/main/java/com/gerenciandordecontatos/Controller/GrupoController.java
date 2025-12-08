@@ -17,33 +17,31 @@ public class GrupoController {
         this.grupoRepository = grupoRepository;
     }
 
-    // ✅ BUSCAR POR ID
+    
     @GetMapping("/{id}")
     public Grupo buscarPorId(@PathVariable Long id) {
         return grupoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Grupo não encontrado"));
     }
-
-    // ✅ LISTAR TODOS
+    
     @GetMapping
     public List<Grupo> listar() {
         return grupoRepository.findAll();
     }
 
-    // ✅ CRIAR (POST SEM ID)
     @PostMapping
     public Grupo criar(@RequestBody Grupo grupo) {
         return grupoRepository.save(grupo);
     }
 
-    // ✅ ATUALIZAR (PUT COM ID)
+    
     @PutMapping("/{id}")
     public Grupo atualizar(@PathVariable Long id, @RequestBody Grupo grupo) {
         grupo.setId(id);
         return grupoRepository.save(grupo);
     }
 
-    // ✅ DELETAR
+    
     @DeleteMapping("/{id}")
     public void excluir(@PathVariable Long id) {
         grupoRepository.deleteById(id);

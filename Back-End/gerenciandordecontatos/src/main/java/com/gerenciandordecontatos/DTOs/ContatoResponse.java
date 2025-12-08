@@ -3,7 +3,7 @@ package com.gerenciandordecontatos.DTOs;
 
 import java.time.LocalDate;
 
-// O que o back devolve para o front
+
 public record ContatoResponse(
     Long id,
     String nome,

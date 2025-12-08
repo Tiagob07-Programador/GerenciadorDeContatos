@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterModule], // Necessário para o <router-outlet> funcionar
+  imports: [RouterModule], 
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

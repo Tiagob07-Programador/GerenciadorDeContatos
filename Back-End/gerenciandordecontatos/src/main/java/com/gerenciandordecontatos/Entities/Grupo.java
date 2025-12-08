@@ -2,6 +2,8 @@ package com.gerenciandordecontatos.Entities;
 
 import java.util.List;
 
+
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -19,6 +21,7 @@ public class Grupo {
     private String nome;
     
     @OneToMany(mappedBy = "grupo")
+    
 
     private List<Contato> contatos;
 

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { Api } from '../../services/api'; // Importando Api
+import { Api } from '../../services/api'; 
 import { Grupo } from '../../models/models';
 
 @Component({
@@ -11,7 +11,7 @@ import { Grupo } from '../../models/models';
   templateUrl: './grupo-list.html'
 })
 export class GrupoListComponent implements OnInit {
-  grupos: any[] = []; // Pode colocar any[] aqui também pra garantir
+  grupos: any[] = []; 
 
   constructor(private service: Api) {}
 
@@ -20,7 +20,6 @@ export class GrupoListComponent implements OnInit {
   }
 
   listar() {
-    // 👇 É AQUI QUE VOCÊ COLA O CÓDIGO NOVO:
     this.service.getGrupos().subscribe((data: any) => this.grupos = data);
   }
 

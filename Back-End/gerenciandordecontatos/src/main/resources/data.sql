@@ -1,11 +1,10 @@
--- GRUPOS
+
 INSERT INTO grupo (id, nome) VALUES (1, 'Família');
 INSERT INTO grupo (id, nome) VALUES (2, 'Trabalho');
 INSERT INTO grupo (id, nome) VALUES (3, 'Amigos');
 INSERT INTO grupo (id, nome) VALUES (4, 'Faculdade');
+ALTER TABLE grupo ALTER COLUMN id RESTART WITH 5;
 
--- CONTATOS
--- Note: Usando 'aniversario' e 'grupo_id' para bater com o seu Java
 INSERT INTO contato (nome, telefone, email, endereco, aniversario, cargo, grupo_id) 
 VALUES ('João da Silva', '(11) 99999-1111', 'joao@email.com', 'Rua das Flores, 123', '2005-08-20', 'Engenheiro', 1);
 

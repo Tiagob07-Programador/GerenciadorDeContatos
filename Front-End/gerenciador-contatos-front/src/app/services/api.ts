@@ -6,12 +6,12 @@ import { Contato, Grupo } from '../models/models';
 @Injectable({
   providedIn: 'root'
 })
-export class Api {  // <--- Mudei para Api (como você pediu)
+export class Api {  
   private readonly apiUrl = 'http://localhost:8080';
 
   constructor(private http: HttpClient) { }
 
-  // --- CONTATOS ---
+  
   getContatos(): Observable<Contato[]> {
     return this.http.get<Contato[]>(`${this.apiUrl}/contatos`);
   }

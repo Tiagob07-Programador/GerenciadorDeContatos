@@ -11,7 +11,7 @@ import { Grupo } from '../../models/models';
   imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './grupo-form.html'
 })
-export class GrupoFormComponent { // Nome corrigido
+export class GrupoFormComponent { 
   grupo: Grupo = { nome: '', descricao: '' };
 
   constructor(private service: Api, private router: Router) {}

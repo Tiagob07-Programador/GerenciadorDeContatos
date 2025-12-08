@@ -7,7 +7,7 @@ import com.gerenciandordecontatos.Entities.Grupo;
 
 public class ContatoMapper {
 
-    // Converte Entidade -> Response (Para devolver pro Front)
+    
     public static ContatoResponse toDTO(Contato contato) {
         return new ContatoResponse(
             contato.getId(),
@@ -22,7 +22,7 @@ public class ContatoMapper {
         );
     }
 
-    // Converte Request -> Entidade (Para salvar no Banco)
+    
     public static Contato toEntity(ContatoRequest request, Grupo grupo) {
         Contato contato = new Contato();
         contato.setNome(request.nome());
@@ -31,7 +31,7 @@ public class ContatoMapper {
         contato.setEndereco(request.endereco());
         contato.setCargo(request.cargo());
         contato.setAniversario(request.aniversario());
-        contato.setGrupo(grupo); // Setamos o objeto Grupo aqui
+        contato.setGrupo(grupo); 
         return contato;
     }
 }
