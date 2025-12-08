@@ -1,0 +1,40 @@
+<div class="container mt-5">
+  <h2>Cadastro de Contato</h2>
+  <form (ngSubmit)="salvar()">
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label>Nome</label>
+        <input type="text" class="form-control" [(ngModel)]="contato.nome" name="nome" required>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label>Email</label>
+        <input type="email" class="form-control" [(ngModel)]="contato.email" name="email" required>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label>Telefone</label>
+        <input type="text" class="form-control" [(ngModel)]="contato.telefone" name="telefone">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label>Cargo</label>
+        <input type="text" class="form-control" [(ngModel)]="contato.cargo" name="cargo">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label>Aniversário</label> <input type="date" class="form-control" [(ngModel)]="contato.aniversario" name="aniversario">
+      </div>
+    </div>
+    <div class="mb-3">
+      <label>Endereço</label>
+      <input type="text" class="form-control" [(ngModel)]="contato.endereco" name="endereco">
+    </div>
+    <div class="mb-3">
+      <label>Grupo</label>
+      <select class="form-select" [(ngModel)]="contato.grupo" name="grupo" required>
+        <option [ngValue]="null" disabled>Selecione...</option>
+        <option *ngFor="let g of grupos" [ngValue]="g">{{ g.nome }}</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+  </form>
+</div>

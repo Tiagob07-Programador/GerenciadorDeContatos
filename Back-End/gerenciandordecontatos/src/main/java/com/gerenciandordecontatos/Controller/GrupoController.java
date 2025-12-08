@@ -1,50 +1,51 @@
 package com.gerenciandordecontatos.Controller;
 
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import com.gerenciandordecontatos.DTOs.GrupoRequest;
-import com.gerenciandordecontatos.DTOs.GrupoResponse;
-import com.gerenciandordecontatos.Service.GrupoService;
+import com.gerenciandordecontatos.Entities.Grupo;
+import com.gerenciandordecontatos.Repositories.GrupoRepository;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("grupos")
-@CrossOrigin
+@RequestMapping("/grupos")
+@CrossOrigin(origins = "http://localhost:4200")
 public class GrupoController {
 
-    @Autowired
-    private GrupoService service;
+    private final GrupoRepository grupoRepository;
 
-    @GetMapping
-    public ResponseEntity<List<GrupoResponse>> listar() {
-        return ResponseEntity.ok(service.getGrupos());
+    public GrupoController(GrupoRepository grupoRepository) {
+        this.grupoRepository = grupoRepository;
     }
 
+    // ✅ BUSCAR POR ID
     @GetMapping("/{id}")
-    public ResponseEntity<GrupoResponse> buscarPorId(@PathVariable Long id) {
-        return ResponseEntity.ok(service.getGrupoById(id));
+    public Grupo buscarPorId(@PathVariable Long id) {
+        return grupoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Grupo não encontrado"));
     }
 
+    // ✅ LISTAR TODOS
+    @GetMapping
+    public List<Grupo> listar() {
+        return grupoRepository.findAll();
+    }
+
+    // ✅ CRIAR (POST SEM ID)
     @PostMapping
-    public ResponseEntity<GrupoResponse> criar(@RequestBody GrupoRequest request) {
-        var novoGrupo = service.saveGrupo(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(novoGrupo);
+    public Grupo criar(@RequestBody Grupo grupo) {
+        return grupoRepository.save(grupo);
     }
 
+    // ✅ ATUALIZAR (PUT COM ID)
     @PutMapping("/{id}")
-    public ResponseEntity<Void> atualizar(@PathVariable Long id, @RequestBody GrupoRequest request) {
-        service.updateGrupo(request, id);
-        return ResponseEntity.noContent().build();
+    public Grupo atualizar(@PathVariable Long id, @RequestBody Grupo grupo) {
+        grupo.setId(id);
+        return grupoRepository.save(grupo);
     }
 
+    // ✅ DELETAR
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletarGrupo(@PathVariable Long id) {
-        service.deleteGrupoById(id);
-        return ResponseEntity.noContent().build();
+    public void excluir(@PathVariable Long id) {
+        grupoRepository.deleteById(id);
     }
 }
