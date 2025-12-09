@@ -27,5 +27,5 @@ export class GrupoListComponent implements OnInit {
     if(confirm('Tem certeza?')) {
       this.service.deleteGrupo(id).subscribe(() => this.ngOnInit());
     }
-  }
-}
+  } 
+} 
