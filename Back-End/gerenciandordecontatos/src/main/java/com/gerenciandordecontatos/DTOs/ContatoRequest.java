@@ -8,7 +8,7 @@ public record ContatoRequest(
     String email,
     String telefone,
     String endereco,
-    String cargo,
+    String observacao,
     LocalDate aniversario,
     Long grupoId 
 ) {}

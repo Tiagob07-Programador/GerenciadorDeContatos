@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { Api } from '../../services/api'; 
-import { Grupo } from '../../models/models';
+import { ApiService } from '../../services/api'; 
 
 @Component({
   selector: 'app-grupo-list',
@@ -10,10 +9,10 @@ import { Grupo } from '../../models/models';
   imports: [CommonModule, RouterModule],
   templateUrl: './grupo-list.html'
 })
-export class GrupoListComponent implements OnInit {
+export class GrupoList implements OnInit {
   grupos: any[] = []; 
 
-  constructor(private service: Api) {}
+  constructor(private service: ApiService) {}
 
   ngOnInit(): void {
     this.listar();

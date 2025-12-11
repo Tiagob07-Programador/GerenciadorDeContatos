@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { Api } from '../../services/api';
+import { ApiService } from '../../services/api';
 import { Contato } from '../../models/models';
 
 @Component({
@@ -11,11 +11,11 @@ import { Contato } from '../../models/models';
   imports: [CommonModule, RouterModule, FormsModule], 
   templateUrl: './contato-list.html'
 })
-export class ContatoListComponent implements OnInit {
+export class ContatoList implements OnInit {
   contatos: Contato[] = []; 
   termoBusca: string = '';  
 
-  constructor(private service: Api) {}
+  constructor(private service: ApiService) {}
 
   ngOnInit(): void {
     this.listar();

@@ -19,10 +19,11 @@ public class Contato {
 
     private String nome;
     private String telefone;
+    private String observacao;
     private String email;
     private String endereco;
     private LocalDate aniversario;
-    private String cargo;
+   
 
     @ManyToOne
   @JoinColumn(name = "grupo_id")
@@ -77,12 +78,12 @@ public class Contato {
         this.aniversario = aniversario;
     }
 
-    public String getCargo() {
-        return cargo;
+    public String getObservacao() {
+        return observacao;
     }
 
-    public void setCargo(String cargo) {
-        this.cargo = cargo;
+    public void setObservacao(String observacao) {
+        this.observacao = observacao;
     }
 
     public Grupo getGrupo() {

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
-import { Api } from '../../services/api'; 
+import { ApiService } from '../../services/api'; 
 import { Contato, Grupo } from '../../models/models';
 
 @Component({
@@ -11,16 +11,20 @@ import { Contato, Grupo } from '../../models/models';
   imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './contato-form.html'
 })
-export class ContatoFormComponent implements OnInit {
+export class ContatoForm implements OnInit {
   contato: Contato = {
-    nome: '', email: '', telefone: '', endereco: '', cargo: '', 
+    nome: '', 
+    email: '', 
+    telefone: '',
+    endereco: '', 
+    observacao: '', 
     aniversario: '', 
     grupo: null as any
   };
   grupos: Grupo[] = [];
 
   constructor(
-    private service: Api, 
+    private service: ApiService, 
     private router: Router,
     private route: ActivatedRoute
   ) {}
@@ -33,10 +37,39 @@ export class ContatoFormComponent implements OnInit {
     }
   }
 
+ 
+  compararGrupos(obj1: any, obj2: any): boolean {
+    return obj1 && obj2 ? obj1.id === obj2.id : obj1 === obj2;
+  }
+  
+
   salvar() {
-    this.service.saveContato(this.contato).subscribe({
-      next: () => this.router.navigate(['/contatos']),
-      error: () => alert('Erro ao salvar!')
-    });
+    if (!this.contato.nome || this.contato.nome.trim() === '') {
+        alert('Erro: O campo NOME é obrigatório!');
+        return;
+    }
+
+    if (!this.contato.email || this.contato.email.trim() === '') {
+        alert('Erro: O campo EMAIL é obrigatório!');
+        return;
+    }
+
+
+    if (!this.contato.telefone || this.contato.telefone.trim() === '') {
+        alert('Erro: O campo TELEFONE é obrigatório!');
+        return; 
+    }
+
+   if (this.contato.id) {
+      this.service.updateContato(this.contato).subscribe({
+        next: () => { alert('Atualizado!'); this.router.navigate(['/contatos']); },
+        error: (e) => { alert('Erro no Java!'); console.error(e); }
+      });
+    } else {
+      this.service.saveContato(this.contato).subscribe({
+        next: () => { alert('Criado!'); this.router.navigate(['/contatos']); },
+        error: (e) => { alert('Erro no Java!'); console.error(e); }
+      });
+  }
   }
 }

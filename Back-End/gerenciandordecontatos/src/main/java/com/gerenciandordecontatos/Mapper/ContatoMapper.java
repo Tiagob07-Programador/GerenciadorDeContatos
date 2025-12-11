@@ -15,7 +15,7 @@ public class ContatoMapper {
             contato.getEmail(),
             contato.getTelefone(),
             contato.getEndereco(),
-            contato.getCargo(),
+            contato.getObservacao(),
             contato.getAniversario(),
             contato.getGrupo() != null ? contato.getGrupo().getId() : null,
             contato.getGrupo() != null ? contato.getGrupo().getNome() : "Sem Grupo"
@@ -29,7 +29,7 @@ public class ContatoMapper {
         contato.setEmail(request.email());
         contato.setTelefone(request.telefone());
         contato.setEndereco(request.endereco());
-        contato.setCargo(request.cargo());
+        contato.setObservacao(request.observacao());
         contato.setAniversario(request.aniversario());
         contato.setGrupo(grupo); 
         return contato;

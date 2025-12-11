@@ -10,7 +10,7 @@ export interface Contato {
   email: string;
   telefone: string;
   endereco: string;
-  cargo: string;      
+  observacao: string;      
   aniversario: string; 
   grupo: Grupo;
 }

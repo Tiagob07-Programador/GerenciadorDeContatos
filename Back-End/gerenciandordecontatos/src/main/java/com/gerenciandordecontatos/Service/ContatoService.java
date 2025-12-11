@@ -67,7 +67,7 @@ public class ContatoService {
         aux.setEmail(request.email());
         aux.setTelefone(request.telefone());
         aux.setEndereco(request.endereco());
-        aux.setCargo(request.cargo());
+        aux.setObservacao(request.observacao());
         aux.setAniversario(request.aniversario());
 
         
